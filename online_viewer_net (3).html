@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chu Chu Beauty | Official Store</title>
+<style>
+  :root {
+    --pink-primary: #f8bbd0;
+    --pink-dark: #b8336a;
+    --pink-light: #fdf2f5;
+    --text-main: #444;
+  }
+
+  body { 
+    background-color: #fffafb; 
+    color: var(--text-main); 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  /* Modified Hero Section with New Background Image */
+  .hero {
+    /* YOUR NEW IMAGE LINK BELOW */
+    background-image: url("https://image2url.com/r2/default/images/1772620459770-f45c5f73-dd50-4a04-b3c2-858f699951e0.jpg");
+    background-size: cover; /* Keeps image full size */
+    background-position: center; /* Centers the pattern */
+    padding: 120px 20px; /* More padding to make room for text */
+    text-align: center;
+    border-bottom: 2px solid var(--pink-primary);
+    position: relative;
+    color: white; /* Base text color for readability against dark overlays */
+  }
+  
+  /* Added overlay layer for MAX readability */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(184, 51, 106, 0.25); /* Subtle pink overlay to blend */
+    z-index: 1;
+  }
+  
+  /* Ensuring text is always above the overlay */
+  .hero h1, .hero p {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 { 
+    font-family: 'Georgia', serif; 
+    font-size: 4.5em; /* Slightly bigger for emphasis */
+    margin: 0; 
+    color: #fff; /* Main text is white */
+    letter-spacing: -2px;
+    font-style: italic;
+    font-weight: 900;
+    /* This outline makes it readable on ANY color background */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.5), -1px -1px 0px rgba(0,0,0,0.5); 
+  }
+  
+  .hero p { 
+    font-size: 1.3em; 
+    margin-top: 15px; 
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+  /* New Category Header Styling */
+  .category-header {
+    text-align: center;
+    margin: 80px 0 40px;
+  }
+  .category-header h2 {
+    display: inline-block;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    padding: 12px 50px;
+    border-radius: 50px;
+    font-size: 1.6em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Professional Grid & Interactive Cards */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 35px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid #f2f2f2;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+  }
+  
+  .product-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(184, 51, 106, 0.12);
+    border-color: var(--pink-primary);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    transition: 0.5s;
+  }
+  
+  .product-card:hover img { transform: scale(1.08); }
+
+  .product-name { 
+    margin: 20px 0 10px; 
+    font-weight: 700; 
+    font-size: 0.9em; 
+    color: #333; 
+    height: 45px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  
+  .product-price { 
+    color: var(--pink-dark); 
+    font-weight: 800; 
+    font-size: 1.3em; 
+  }
+
+  /* Final Enhanced Footer */
+  footer {
+    background: white;
+    padding: 100px 20px;
+    text-align: center;
+    border-top: 1px solid #eee;
+  }
+  .footer-title { font-family: 'Georgia', serif; color: var(--pink-dark); font-size: 2.2em; margin-bottom: 25px; font-style: italic; }
+  
+  .social-container { display: flex; justify-content: center; gap: 25px; margin-top: 40px; }
+  
+  .btn-social {
+    padding: 15px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+    border: 2px solid var(--pink-dark);
+    color: var(--pink-dark);
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+  }
+  
+  .btn-social:hover {
+    background: var(--pink-dark);
+    color: white;
+    box-shadow: 0 10px 20px rgba(184, 51, 106, 0.2);
+  }
+
+  .copyright { margin-top: 60px; font-size: 0.85em; color: #aaa; }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Chu Chu Beauty</h1>
+    <p>Everyday Beauty Made Fun & Easy</p>
+  </div>
+
+  <div class="container">
+
+    <section>
+      <div class="category-header"><h2>Face & Base</h2></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772617510525-cdee42dd-e45e-4c98-8ce0-338c863561b2.png">
+          <div class="product-name">YUMMY YUM SKIN DEWY CUSHION</div>
+          <div class="product-price">₱599 (REFILLS: ₱399)</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618692247-77762ec9-01fc-4d42-aa88-f93cfb29706c.webp">
+          <div class="product-name">SOFT FOCUS AIRY MATTE POWDER</div>
+          <div class="product-price">₱499</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618753781-f111f492-dbfd-4f39-9417-283d115f2b52.jpeg">
+          <div class="product-name">SOFT FOCUS SKIN PERFECTOR (SPF 15)</div>
+          <div class="product-price">₱449</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618803724-2d48661f-4def-4ca1-abf2-1d542538c27e.jpeg">
+          <div class="product-name">LOCK-IN LONGWEAR SETTING SPRAY</div>
+          <div class="product-price">₱649</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618840554-c85d0c84-c1df-4ae7-8a3b-3ff6d5b63fce.jpeg">
+          <div class="product-name">SOFT FOCUS LOOSE POWDER</div>
+          <div class="product-price">₱349</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618872322-7d8bfdfa-705b-49e3-86b5-e7e47f104155.jpeg">
+          <div class="product-name">SOFT FOCUS PRESSED POWDER</div>
+          <div class="product-price">₱349</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618907365-940ba1e7-ed8a-466a-82b2-3763a5e2be9f.jpg">
+          <div class="product-name">SOFT FOCUS LIQUID CONCEALER</div>
+          <div class="product-price">₱249</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618951673-b7cc2611-4301-4f76-8b74-8f2a876011f2.webp">
+          <div class="product-name">SUN DEFENSE SPF50 PA++++</div>
+          <div class="product-price">₱349</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="category-header"><h2>Cheeks & Color</h2></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772618988792-10dff024-55dc-4aea-9b6d-9cf0484427c8.jpg">
+          <div class="product-name">HEART BLUSH DUO</div>
+          <div class="product-price">₱399</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619026226-3c36ab90-bc59-48b6-a19b-fb71b4b81ce7.jpeg">
+          <div class="product-name">HEART BRONTOUR DUO</div>
+          <div class="product-price">₱399</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619056581-d488bfcd-b111-4f46-b30f-2122422e3390.jpeg">
+          <div class="product-name">MULTIUSE HEART PAINT</div>
+          <div class="product-price">₱349</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619100980-eaf0a86b-d3c4-4dac-a7bd-d9a7128f615a.jpeg">
+          <div class="product-name">MULTIUSE HEART STICK</div>
+          <div class="product-price">₱249</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619127907-f6bcb043-3c85-4c95-b218-4543ec2e1ddb.jpeg">
+          <div class="product-name">BUTTER BOUNCE BLUSH</div>
+          <div class="product-price">₱399</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619154298-3e5066df-1d66-4e44-9ba8-1d6e7a1c7a44.jpeg">
+          <div class="product-name">SILK GLOW BAKED BLUSH</div>
+          <div class="product-price">₱299</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619194168-8d3cd6c2-7bdb-4dad-a828-aeba383a464c.jpeg">
+          <div class="product-name">SWEETHEART CHEEK FLUSH</div>
+          <div class="product-price">₱299</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="category-header"><h2>Lips</h2></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619220930-abe9825c-644c-4dbb-a4c9-9438133c854d.jpeg">
+          <div class="product-name">JUICY DEW TINT</div>
+          <div class="product-price">₱349</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619280655-5f49a35c-5114-4ed9-8985-a1318b9c2d93.jpeg">
+          <div class="product-name">VELVET BLUR MOUSSE</div>
+          <div class="product-price">₱349</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619311559-e2ee585a-bc7f-420c-a9ce-c57a0074d632.jpeg">
+          <div class="product-name">ICY PLUMPER HEART LIP GLAZE</div>
+          <div class="product-price">₱299</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619335805-36d0a72c-ed24-40d0-8189-2b9e6c717f7c.jpeg">
+          <div class="product-name">LIPSTACKS (4-IN-1 TOWER)</div>
+          <div class="product-price">₱299</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619359228-8d3e247d-2cc9-45c2-b13e-798eee202522.jpeg">
+          <div class="product-name">DOLL ME UP LIP CRAYON</div>
+          <div class="product-price">₱299</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619383954-936dc05b-2a5c-4465-b3e7-c8fe1c01f1c1.jpeg">
+          <div class="product-name">MATTE BOMB LIPSTICK</div>
+          <div class="product-price">₱249</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619406417-c84e83e9-3321-4971-a4d8-4816ed912a4e.jpeg">
+          <div class="product-name">POUT PENCIL (LIP LINER)</div>
+          <div class="product-price">₱199</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619438919-83fd8a99-b188-4d2d-962f-c82c1c42ea7b.jpg">
+          <div class="product-name">LIP SYRUP</div>
+          <div class="product-price">₱199</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="category-header"><h2>Brows & Eyes</h2></div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619470060-7c7164c2-644f-4d31-b96d-98faa7759d38.jpeg">
+          <div class="product-name">COLOR QUARTET EYESHADOW PALETTE</div>
+          <div class="product-price">₱349</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619494182-224acbf8-1bb0-4fad-9536-c7e9e1859d48.jpeg">
+          <div class="product-name">BROW SWIFT (CLEAR/COLOR)</div>
+          <div class="product-price">₱299</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772619519626-4f3a8036-3dc5-4b11-a866-166e76e76425.jpeg">
+          <div class="product-name">SKINNY BROW PENCIL</div>
+          <div class="product-price">₱149</div>
+        </div>
+        <div class="product-card">
+          <img src="https://image2url.com/r2/default/images/1772620602225-baf2fbd4-e0e6-4ac1-84fb-610d7e0aa3bf.jpeg">
+          <div class="product-name">BROW SETTER</div>
+          <div class="product-price">₱249</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-title">Let's Get Pretty</div>
+    <div class="social-container">
+      <a href="mailto:glow@chuchubeauty.ph" class="btn-social">Email Us</a>
+      <a href="https://www.instagram.com/chuchubeautyph" target="_blank" class="btn-social">Instagram</a>
+      <a href="https://www.tiktok.com/@chuchubeautyph" target="_blank" class="btn-social">TikTok</a>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Chu Chu Beauty Philippines | Grade 8 STE Activity
+    </div>
+  </footer>
+
+</body>
+</html>
